@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-basecamp-green: #2d6a4f;
+  --color-basecamp-green-light: #40916c;
+  --color-basecamp-cream: #fef3e2;
+  --color-basecamp-warm: #e8a94e;
+  --color-basecamp-coral: #e76f51;
+  --color-basecamp-berry: #9b2226;
+  --color-basecamp-sky: #48cae4;
+  --color-basecamp-sage: #95d5b2;
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-fredoka);
+}
+
+:root {
+  --background: #fef9f0;
+  --foreground: #2b2b2b;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-nunito, Arial, Helvetica, sans-serif);
+}
+
+/* Fun pulsing animation for quiz cards */
+@keyframes pop-in {
+  0% { transform: scale(0.95); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { transform: translateY(30px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes bounce-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.animate-pop-in {
+  animation: pop-in 0.4s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s ease-out;
+}
+
+.animate-bounce-subtle {
+  animation: bounce-subtle 0.6s ease-in-out;
+}
+
+/* Answer option hover effect */
+.answer-option {
+  transition: all 0.2s ease;
+}
+
+.answer-option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.answer-option.selected {
+  transform: scale(1.02);
+  box-shadow: 0 0 0 3px var(--color-basecamp-green);
+}
+
+/* Progress bar */
+.progress-bar {
+  transition: width 0.5s ease;
+}
+
+/* Result bar animation */
+@keyframes fill-bar {
+  from { width: 0; }
+}
+
+.result-bar {
+  animation: fill-bar 1s ease-out;
+}
